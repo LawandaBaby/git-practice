@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Массивы</title>
+</head>
+<body>
+  <script>
+    function sep(title) {
+      console.log("========== " + title + " ==========");
+    }
+
+    function getKiller(suspectInfo, deadPeople) {
+      for (const suspect in suspectInfo) {
+        const seen = suspectInfo[suspect];
+        const sawAll = deadPeople.every((dead) => seen.includes(dead));
+        if (sawAll) {
+          return suspect;
+        }
+      }
+      return null;
+    }
+
+    // Задание #1
+    sep("Задание 1");
+    {
+      let values = [10, 20, 4, 6, 11, 9, 125, 1, 8, 0, 3];
+      let max = -Infinity;
+
+      for (const element of values) {
+        if (element > max) {
+          max = element;
+        }
+      }
+
+      console.log("Максимальное значение массива - " + max);
+    }
+
+    // Задание #2
+    sep("Задание 2");
+    {
+      let values = [10, 20, -2, 6, 11, -10, 125, -3, 8, 0, 3];
+
+      for (let i = 0; i < values.length; i++) {
+        if (values[i] < 0) {
+          values[i] = 0;
+        }
+      }
+
+      for (const element of values) {
+        console.log(element);
+      }
+    }
+
+    // Задание #3
+    sep("Задание 3");
+    {
+      let values = [10, 20, 5, 7, 11, 8, 125, 4, 8, 3, 23];
+      let even = [];
+      let odd = [];
+
+      for (const element of values) {
+        if (element % 2 === 0) {
+          even.push(element);
+        } else {
+          odd.push(element);
+        }
+      }
+
+      console.log("Четные: " + even.join(", "));
+      console.log("Нечетные: " + odd.join(", "));
+    }
+
+    // Задание #4
+    sep("Задание 4");
+    {
+      let values = [10, 20, 4, 6, 11, 9, 125, 1, 8, 0, 3];
+      console.log("До:    " + values.join(", "));
+
+      let maxIndex = 0;
+      let minIndex = 0;
+
+      for (let i = 1; i < values.length; i++) {
+        if (values[i] > values[maxIndex]) {
+          maxIndex = i;
+        }
+        if (values[i] < values[minIndex]) {
+          minIndex = i;
+        }
+      }
+
+      let temp = values[maxIndex];
+      values[maxIndex] = values[minIndex];
+      values[minIndex] = temp;
+
+      console.log("После: " + values.join(", "));
+    }
+
+    // Задание #5
+    sep("Задание 5");
+    {
+      let values = [10, 20, 4, 6, 11, 9, 125, 10, 8, 0, 3, 5, 89, 12, 46, 77, 3];
+      let seen = [];
+      let duplicates = [];
+
+      for (const element of values) {
+        if (seen.includes(element)) {
+          if (!duplicates.includes(element)) {
+            duplicates.push(element);
+          }
+        } else {
+          seen.push(element);
+        }
+      }
+
+      if (duplicates.length > 0) {
+        console.log("Повторяющиеся элементы: " + duplicates.join(", "));
+      } else {
+        console.log("Одинаковых элементов нет");
+      }
+    }
+
+    // Бонус
+    sep("Бонус");
+    console.log(getKiller(
+      {
+        'James': ['Jacob', 'Bill', 'Lucas'],
+        'Johnny': ['David', 'Kyle', 'Lucas'],
+        'Peter': ['Lucy', 'Kyle']
+      },
+      ['Lucas', 'Bill']
+    ));
+
+    console.log(getKiller(
+      {
+        'Brad': [],
+        'Megan': ['Ben', 'Kevin'],
+        'Finn': []
+      },
+      ['Ben']
+    ));
+  </script>
+</body>
+</html>
